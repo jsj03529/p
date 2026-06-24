@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>병원 AI 안내·문진 플랫폼 MVP</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <div>
+        <h1>병원 AI 안내·문진 플랫폼 MVP</h1>
+        <p>환자 질문 응대 · 진료 전 정보 수집 · 직원용 요약</p>
+      </div>
+    </div>
+    <div class="status-line">
+      <a class="nav-button" href="/staff.html">직원 화면</a>
+      <span id="serverStatus" class="status-pill">연결 확인 중</span>
+      <span class="status-pill policy">진단·처방 금지</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="intake-panel" aria-labelledby="intakeTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="intakeTitle">초기 문진</h2>
+          <p>진료 전 정보를 구조화해 직원 확인용 요약을 만듭니다.</p>
+        </div>
+        <span class="status-pill">직원 검토 전용</span>
+      </div>
+
+      <form id="intakeForm" class="intake-form">
+        <label>
+          <span>방문 목적</span>
+          <select id="visitReason" name="visitReason">
+            <option value="초진 상담">초진 상담</option>
+            <option value="재진 상담">재진 상담</option>
+            <option value="입원 상담">입원 상담</option>
+            <option value="치료 문의">치료 문의</option>
+            <option value="검사/서류 문의">검사/서류 문의</option>
+          </select>
+        </label>
+
+        <label>
+          <span>주요 증상</span>
+          <textarea id="primarySymptom" name="primarySymptom" rows="3" placeholder="예: 파킨슨 진단 후 보행장애와 떨림이 심해졌습니다."></textarea>
+        </label>
+
+        <label>
+          <span>기간과 변화</span>
+          <textarea id="duration" name="duration" rows="2" placeholder="예: 3개월 전부터 악화, 최근 낙상 1회"></textarea>
+        </label>
+
+        <label>
+          <span>기존 진단/치료력</span>
+          <textarea id="diagnosisHistory" name="diagnosisHistory" rows="2" placeholder="예: 파킨슨병 진단, 재활치료 경험 있음"></textarea>
+        </label>
+
+        <label>
+          <span>복용약/주의사항</span>
+          <textarea id="medication" name="medication" rows="2" placeholder="약명은 의료진 확인용으로만 사용합니다. AI가 변경 안내하지 않습니다."></textarea>
+        </label>
+
+        <label>
+          <span>환자 요청</span>
+          <textarea id="supportNeeds" name="supportNeeds" rows="2" placeholder="예: 입원 가능 여부, 간병인, 치료 일정 문의"></textarea>
+        </label>
+
+        <fieldset class="risk-box">
+          <legend>위험 신호</legend>
+          <label><input type="checkbox" name="risks" value="갑작스러운 마비"> 갑작스러운 마비</label>
+          <label><input type="checkbox" name="risks" value="호흡곤란 또는 흉통"> 호흡곤란/흉통</label>
+          <label><input type="checkbox" name="risks" value="의식저하 또는 실신"> 의식저하/실신</label>
+          <label><input type="checkbox" name="risks" value="최근 낙상"> 최근 낙상</label>
+          <label><input type="checkbox" name="risks" value="삼킴 곤란"> 삼킴 곤란</label>
+        </fieldset>
+
+        <button class="primary-button" type="submit">직원용 요약 생성</button>
+      </form>
+      <div id="intakeNotice" class="intake-notice" hidden>
+        직원용 요약이 생성되었습니다. 직원 화면에서 확인할 수 있습니다.
+      </div>
+    </section>
+
+    <section class="chat-panel" aria-labelledby="chatTitle">
+      <div class="section-head compact">
+        <div>
+          <h2 id="chatTitle">환자 안내 챗봇</h2>
+          <p>입원·간병·치료 안내 질문에 근거 기반으로 답합니다.</p>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <article class="message assistant">
+          <div class="bubble">
+            반복 문의는 AI가 먼저 안내하고, 개인별 판단이 필요한 질문은 직원 또는 의료진 확인으로 넘깁니다.
+          </div>
+        </article>
+      </div>
+
+      <form id="chatForm" class="chat-form">
+        <textarea id="messageInput" name="message" rows="3" placeholder="예: 입원 준비물과 간병 안내는 어떻게 되나요?"></textarea>
+        <button class="send-button" type="submit" aria-label="질문 보내기">
+          <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <div class="quick-row" aria-label="빠른 질문">
+        <button type="button" data-question="입원 준비물과 면회는 어떻게 안내해야 하나요?">입원</button>
+        <button type="button" data-question="간병인은 어떻게 안내하면 되나요?">간병</button>
+        <button type="button" data-question="파킨슨병에서 침치료는 어떤 기전으로 설명하나요?">치료 설명</button>
+        <button type="button" data-question="응급 상황이면 어떻게 안내해야 하나요?">응급</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="safety-footer">
+    이 MVP는 진단·처방·약물 변경 판단을 하지 않습니다. 응급 의심 상황은 119 또는 응급실 안내가 우선입니다.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

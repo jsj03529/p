@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>직원 화면 · 병원 AI 안내·문진 플랫폼 MVP</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ST</span>
+      <div>
+        <h1>직원 화면</h1>
+        <p>문진 요약 · 답변 근거 · 개선 대기 질문</p>
+      </div>
+    </div>
+    <div class="status-line">
+      <a class="nav-button" href="/">환자 화면</a>
+      <span id="serverStatus" class="status-pill">연결 확인 중</span>
+      <span class="status-pill policy">직원 확인 전용</span>
+    </div>
+  </header>
+
+  <main class="staff-workspace">
+    <section class="summary-panel staff-main" aria-labelledby="summaryTitle">
+      <div class="section-head compact">
+        <div>
+          <h2 id="summaryTitle">직원용 문진 문서</h2>
+          <p>환자 화면에서 생성한 최신 문진 요약입니다.</p>
+        </div>
+        <button id="clearIntake" class="small-button" type="button">요약 비우기</button>
+      </div>
+      <div id="intakeSummary" class="summary-box">
+        <div class="empty-log">아직 생성된 문진 요약이 없습니다.</div>
+      </div>
+    </section>
+
+    <section class="evidence-panel staff-evidence" aria-labelledby="evidenceTitle">
+      <div class="section-head compact">
+        <div>
+          <h2 id="evidenceTitle">최근 답변 근거</h2>
+          <p>환자 챗봇 답변에 사용된 지식 조각과 출처</p>
+        </div>
+      </div>
+      <div id="hitList" class="hit-list">
+        <div class="empty-log">아직 표시할 근거 조각이 없습니다.</div>
+      </div>
+    </section>
+
+    <section class="ops-panel staff-ops" aria-labelledby="opsTitle">
+      <div class="section-head compact">
+        <div>
+          <h2 id="opsTitle">답하지 못한 질문</h2>
+          <p>지식베이스 보강 후보로 모이는 질문입니다.</p>
+        </div>
+        <button id="refreshLogs" class="small-button" type="button">새로고침</button>
+      </div>
+      <div id="unansweredList" class="log-list">
+        <div class="empty-log">아직 기록된 미답변 질문이 없습니다.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="safety-footer">
+    직원 화면의 요약은 진료 전 정보 정리이며, 의료진 확인 전 진단·처방 판단으로 사용하지 않습니다.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
