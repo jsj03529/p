@@ -1,6 +1,6 @@
 # 병원 AI 안내·문진 플랫폼 MVP
 
-`Claude.mht` 대화 내용을 바탕으로 만든 가벼운 Java 백엔드 MVP입니다. 병원에서 환자 질문을 먼저 안내하고, 진료 전 초기 문진을 직원 확인용 요약으로 정리해 반복 업무를 줄이는 목적입니다.
+가벼운 Java 백엔드 MVP입니다. 병원에서 환자 질문을 먼저 안내하고, 진료 전 초기 문진을 직원 확인용 요약으로 정리해 반복 업무를 줄이는 목적입니다.
 
 현재는 외부 LLM 없이 로컬 샘플 지식베이스를 검색합니다. 나중에 Python LLM 래퍼를 `PY_LLM_URL`로 붙일 수 있습니다.
 
@@ -26,7 +26,7 @@
 - `web/index.html`: 환자용 초기 문진 + 안내 챗봇 화면
 - `web/staff.html`: 직원용 문진 문서 + 답하지 못한 질문 화면
 - `web/styles.css`: UI 스타일
-- `web/app.js`: 그래프 렌더링과 챗 API 연동
+- `web/app.js`: 문진 요약, 챗봇, 직원 화면 데이터 표시
 - `data/unanswered-log.jsonl`: 실행 중 생성되는 미답변 질문 로그
 - `docs/python-llm-wrapper-contract.md`: Python LLM 래퍼 연동 계약
 
